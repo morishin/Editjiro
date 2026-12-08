@@ -9,7 +9,14 @@ struct EditjiroApp: App {
             ContentView()
                 .navigationTitle("Editjiro")
         }
+        .windowStyle(.hiddenTitleBar)
         .commands {
+            CommandGroup(after: .pasteboard) {
+                Button("Copy as Plain Text") {
+                    NSApp.sendAction(#selector(MarkdownTextView.copyAsPlainText(_:)), to: nil, from: nil)
+                }
+                .keyboardShortcut("c", modifiers: [.command, .shift])
+            }
             CommandMenu("Editor") {
                 Button("Increase Font Size") {
                     fontSize += 2
